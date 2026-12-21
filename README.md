@@ -8,11 +8,9 @@ The solution is split into three projects, each with one responsibility:
 
 ```
 Busverhuur.slnx
-├── src/
-│   ├── Busverhuur/            Web UI (ASP.NET Core Razor Pages)
-│   └── Busverhuur.Core/       Domain models, database access and business rules
-└── tests/
-    └── Busverhuur.Tests/      Unit tests (xUnit)
+├── Busverhuur/            Web UI (ASP.NET Core Razor Pages)
+├── Busverhuur.Core/       Domain models, database access and business rules
+└── Busverhuur.Tests/      Unit tests (xUnit)
 ```
 
 | Project | Contains | Depends on |
@@ -37,16 +35,16 @@ Restore the local tools (installs `dotnet-ef` for this repository):
 dotnet tool restore
 ```
 
-Create the SQLite database (`src/Busverhuur/busverhuur.db`):
+Create the SQLite database (`Busverhuur/busverhuur.db`):
 
 ```bash
-dotnet ef database update --project src/Busverhuur.Core --startup-project src/Busverhuur
+dotnet ef database update --project Busverhuur.Core --startup-project Busverhuur
 ```
 
 Start the website:
 
 ```bash
-dotnet run --project src/Busverhuur
+dotnet run --project Busverhuur
 ```
 
 Run the tests:
@@ -57,10 +55,10 @@ dotnet test
 
 ## Database migrations
 
-Migrations live in `src/Busverhuur.Core/Data/Migrations`. After changing a model, add a migration:
+Migrations live in `Busverhuur.Core/Data/Migrations`. After changing a model, add a migration:
 
 ```bash
-dotnet ef migrations add <MigrationName> --project src/Busverhuur.Core --startup-project src/Busverhuur --output-dir Data/Migrations
+dotnet ef migrations add <MigrationName> --project Busverhuur.Core --startup-project Busverhuur --output-dir Data/Migrations
 ```
 
 ## Backlog

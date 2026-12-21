@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Busverhuur.Core\Busverhuur.Core.csproj" />
+    <ProjectReference Include="..\Busverhuur.Core\Busverhuur.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

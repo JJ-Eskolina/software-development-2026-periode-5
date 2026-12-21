@@ -1,9 +1,5 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Busverhuur.Core/Busverhuur.Core.csproj" />
-    <Project Path="src/Busverhuur/Busverhuur.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Busverhuur.Tests/Busverhuur.Tests.csproj" />
-  </Folder>
+  <Project Path="Busverhuur.Core/Busverhuur.Core.csproj" />
+  <Project Path="Busverhuur.Tests/Busverhuur.Tests.csproj" />
+  <Project Path="Busverhuur/Busverhuur.csproj" />
 </Solution>
