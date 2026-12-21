@@ -1,0 +1,99 @@
+@page
+@model Busverhuur.Pages.Reservations.IndexModel
+@{
+    ViewData["Title"] = "Reserveringen";
+    ViewData["Nav"] = "Reservations";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="section-title">Reserveringen</h2>
+        <p class="section-subtitle">Beheer de reserveringen en betaalstatus.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="Create">+ Reservering toevoegen</a>
+</div>
+
+<div class="stat-grid stat-grid-4">
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Totaal Reserveringen</span>
+            <span class="stat-icon">📄</span>
+        </div>
+        <div class="stat-value">@Model.Reservations.Count</div>
+        <div class="stat-change positive">+8.2%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Actief</span>
+            <span class="stat-icon">▶</span>
+        </div>
+        <div class="stat-value">@Model.Reservations.Count(r => r.Status == "Bevestigd" || r.Status == "In Behandeling")</div>
+        <div class="stat-change positive">+4.3%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Komende Week</span>
+            <span class="stat-icon">📅</span>
+        </div>
+        <div class="stat-value">@Model.Reservations.Count(r => r.StartDate >= DateTime.Now && r.StartDate <= DateTime.Now.AddDays(7))</div>
+        <div class="stat-change">Stabiel</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Openstaande Betalingen</span>
+            <span class="stat-icon">💳</span>
+        </div>
+        <div class="stat-value">€@Model.OutstandingPayments.ToString("N2")</div>
+        <div class="stat-change">Totaal onbetaalde bedragen</div>
+    </div>
+</div>
+
+<div class="card no-pad">
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Reserveringsnr</th>
+                    <th>Klant</th>
+                    <th>Voertuig</th>
+                    <th>Startdatum</th>
+                    <th>Einddatum</th>
+                    <th>Status</th>
+                    <th>Betaald</th>
+                    <th>Acties</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model.Reservations)
+                {
+                    <tr>
+                        <td><a class="link" asp-page="Details" asp-route-id="@reservation.Id">@reservation.ReservationNumber</a></td>
+                        <td>@reservation.CustomerName</td>
+                        <td>@(reservation.Vehicle?.Name ?? reservation.VehicleId.ToString())</td>
+                        <td>@reservation.StartDate</td>
+                        <td>@reservation.EndDate</td>
+                        <td><span class="badge @StatusHelper.CssClass(reservation.Status)">@reservation.Status</span></td>
+                        <td>
+                            @if (reservation.IsPaid)
+                            {
+                                <span class="paid-yes">✓ Betaald</span>
+                            }
+                            else
+                            {
+                                <span class="paid-no">Openstaand</span>
+                            }
+                        </td>
+                        <td class="actions-cell">
+                            <a class="btn btn-outline btn-sm" asp-page="Details" asp-route-id="@reservation.Id">Bekijken</a>
+                            <a class="btn btn-primary btn-sm" asp-page="Details" asp-route-id="@reservation.Id">Bewerken</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@reservation.Id"
+                                  onsubmit="return confirm('Weet je zeker dat je deze reservering wilt verwijderen?');">
+                                <button class="btn btn-danger-outline btn-sm" type="submit">Verwijderen</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

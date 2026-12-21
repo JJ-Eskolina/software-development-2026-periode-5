@@ -1,0 +1,92 @@
+@page
+@model Busverhuur.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Nav"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="section-title">Welkom terug, Admin</h2>
+        <p class="section-subtitle">Hier is een overzicht van je wagenpark en reserveringen.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Reservations/Index">Bekijk reserveringen</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Totaal Voertuigen</span>
+            <span class="stat-icon">🚌</span>
+        </div>
+        <div class="stat-value">@Model.VehicleCount</div>
+        <div class="stat-change">Voertuigen in database</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Actieve Reserveringen</span>
+            <span class="stat-icon">▶</span>
+        </div>
+        <div class="stat-value">@Model.ActiveReservations</div>
+        <div class="stat-change">Bevestigd of in behandeling</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Openstaande Betalingen</span>
+            <span class="stat-icon">💳</span>
+        </div>
+        <div class="stat-value">€@Model.OutstandingPayments.ToString("N0")</div>
+        <div class="stat-change">Som van onbetaalde reserveringen</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span class="stat-label">Voertuigen In Onderhoud</span>
+            <span class="stat-icon">🛠</span>
+        </div>
+        <div class="stat-value">@Model.VehiclesInMaintenance</div>
+        <div class="stat-change">Status: In Onderhoud</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Recente reserveringen</h3>
+        <a class="link" asp-page="/Reservations/Index">Alles bekijken →</a>
+    </div>
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Reserveringsnr</th>
+                    <th>Klant</th>
+                    <th>Voertuig</th>
+                    <th>Periode</th>
+                    <th>Status</th>
+                    <th>Betaald</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model.RecentReservations)
+                {
+                    <tr>
+                        <td><a class="link" asp-page="/Reservations/Details" asp-route-id="@reservation.Id">@reservation.ReservationNumber</a></td>
+                        <td>@reservation.CustomerName</td>
+                        <td>@(reservation.Vehicle?.Name ?? "Voertuig verwijderd")</td>
+                        <td>@reservation.StartDate – @reservation.EndDate</td>
+                        <td><span class="badge @StatusHelper.CssClass(reservation.Status)">@reservation.Status</span></td>
+                        <td>
+                            @if (reservation.IsPaid)
+                            {
+                                <span class="paid-yes">✓ Betaald</span>
+                            }
+                            else
+                            {
+                                <span class="paid-no">Openstaand</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
